@@ -137,46 +137,47 @@
     }
 
     .video-container {
-  position: relative;
-  width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
-  aspect-ratio: 4 / 3;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
 
-.video-container video,
-.video-container canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 8px;
-}
+    .video-container video,
+    .video-container canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
 
-.webcam-controls {
-  margin-top: 16px;
-  text-align: center;
-}
+    .webcam-controls {
+      margin-top: 16px;
+      text-align: center;
+    }
 
-#capture-btn {
-  width: auto;
-  padding: 12px 30px;
-  margin-bottom: 10px;
-}
+    #capture-btn {
+      width: auto;
+      padding: 12px 30px;
+      margin-bottom: 10px;
+    }
 
-#status-message {
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--success-color);
-}
+    #status-message {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--success-color);
+    }
 
 
     @media (max-width: 768px) {
+
       #video-feed,
       #canvas {
         width: 100%;
@@ -207,20 +208,21 @@
     <div id="candidates"></div>
   </div>
 
-<!-- Step 3: Webcam -->
-<div id="webcam-section" class="card hidden">
-  <h3>Face Verification</h3>
-  
-  <div class="video-container">
-    <video id="video-feed" width="720" height="560" autoplay muted playsinline></video>
-    <canvas id="canvas"></canvas>
-  </div>
+  <!-- Step 3: Webcam -->
+  <div id="webcam-section" class="card hidden">
+    <h3>Face Verification</h3>
 
-  <div class="webcam-controls">
-    <button id="capture-btn">Capture and Vote</button>
-    <div id="status-message">⏳ Looking for your face...</div>
+    <div class="video-container">
+      <video id="video-feed" width="720" height="560" autoplay muted playsinline></video>
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <div class="webcam-controls">
+      <button id="capture-btn">Capture and Vote</button>
+      <div id="status-message">⏳ Looking for your face...</div>
+      <div id="fingerprint-prompt" class="hidden">🔒 Please verify your fingerprint when prompted...</div>
+    </div>
   </div>
-</div>
 
 
 
@@ -232,4 +234,5 @@
   <script src="/scripts.js"></script>
 
 </body>
+
 </html>

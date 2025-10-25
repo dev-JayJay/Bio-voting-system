@@ -76,6 +76,22 @@ const userModel = {
       );
     });
   },
+
+  async addFingerprint(admissionNumber, credentialId, publicKey) {
+    const users = await this.getAllUsers();
+    const user = users.find((u) => u.admissionNumber === admissionNumber);
+
+    if (user) {
+      user.credentialId = credentialId;
+      user.publicKey = publicKey;
+      fs.writeFileSync(dbPath, JSON.stringify(users, null, 2));
+    }
+  },
+
+  async findByFingerprintId(credentialId) {
+    const users = await this.getAllUsers();
+    return users.find((u) => u.credentialId === credentialId);
+  },
 };
 
 module.exports = userModel;
